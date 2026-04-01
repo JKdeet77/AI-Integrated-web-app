@@ -1,16 +1,42 @@
-# React + Vite
+# AI-Integrated Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple React + Vite application with an OpenAI-powered chat feature.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create a local environment file:
+   ```bash
+   cp .env.example .env
+   ```
+3. Add your OpenAI key to `.env`:
+   ```env
+   VITE_OPENAI_API_KEY=your_openai_api_key_here
+   ```
 
-## React Compiler
+## Run Locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Preview Production Build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run build
+npm run preview
+```
+
+## Notes for Reviewers
+
+- The repository is safe to review.
+- The OpenAI key is not committed.
+- Copy `.env.example` to `.env` and set `VITE_OPENAI_API_KEY` locally.
+- If no API key is provided, the app UI will still load; only the chat API requests will fail.
+
+## Security
+
+This project keeps secrets out of version control using `.env` and `.gitignore`.

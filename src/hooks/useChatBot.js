@@ -27,7 +27,8 @@ const useChatBot = () =>
     }];
     setMessages(newMessages);
 
-    try {
+    try
+    {
       const response = await axios.post(
         "https://api.openai.com/v1/chat/completions",
         {
@@ -36,7 +37,7 @@ const useChatBot = () =>
             role: "user",
             content: message,
           },
-        ],
+          ],
         },
         {
           headers: {
@@ -46,19 +47,22 @@ const useChatBot = () =>
         }
       );
       const chatBotMessage = response.data.choices[0].message.content;
-      setMessages([...newMessages, 
-        {
-          text: chatBotMessage, 
-          sender: "bot"
-        }])
-    } catch (error) {
+      setMessages([...newMessages,
+      {
+        text: chatBotMessage,
+        sender: "bot"
+      }])
+    } catch (error)
+    {
       console.error("Error fetching API response: ", error);
-    } finally {
+    } finally
+    {
       setTyping(false);
     }
   };
 
-  const clearMessages = () => {
+  const clearMessages = () =>
+  {
     setMessages([]);
     localStorage.removeItem("chatMessages");
   }
