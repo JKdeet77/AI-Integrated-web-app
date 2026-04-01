@@ -1,5 +1,4 @@
 import { useState } from "react";
-import '@chatscope/chat-ui-kit-styles/dist/default/styles.min.css';
 import useChatBot from "../hooks/useChatBot";
 import useChatScroll from "../hooks/useChatScroll";
 import Markdown from "react-markdown";
