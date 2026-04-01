@@ -5,7 +5,7 @@ function App()
 {
 
   return (
-    <div className="">
+    <div>
       <Title />
       <ChatInput />
     </div>

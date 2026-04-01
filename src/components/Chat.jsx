@@ -22,14 +22,14 @@ const Chat = () =>
   return (
     <div>
 
-      <div ref={chatScrollRef} className="bg-slate-600 flex-1 overflow-y-auto p-4 space-y-2">
+      <div ref={chatScrollRef} className="bg-yellow-50 flex-1 overflow-y-auto p-4 space-y-2">
         {messages.map((msg, index) => (
           <div
             key={index} 
             className={`p-3 rounded-lg max-w-xs ${
               msg.sender === "user"
-              ? "bg-blue-500 text-white ml-auto"
-              : "bg-gray-300 text-gray-800"
+              ? "bg-pink-500 text-white ml-auto"
+              : "bg-pink-200 text-gray-800"
               }`}
           >
             <Markdown>
@@ -39,30 +39,30 @@ const Chat = () =>
         ))}
 
         {typing ? (
-        <div className="text-sm text-gray-300 p-2">
+        <div className="text-sm text-gray-800 p-2">
           AI is typing...
           </div>
       ) : null}
       </div>
       
 
-      <div className="bg-slate-400 flex items-center justify-between p-4 text-4">
+      <div className="bg-fuchsia-800 flex items-center justify-between p-4 text-4">
         {/* USER INPUT + BUTTONS */}
         <button
-          className="bg-red-100 p-4 rounded-lg cursor-pointer"
+          className="bg-cyan-300 hover:bg-cyan-500 p-4 rounded-lg cursor-pointer"
         onClick={clearMessages}
         >
           Clear
         </button>
         <input
-          className="bg-slate-700 p-4 text-white rounded-lg grow mx-4"
+          className="bg-pink-100 p-4 text-slate-900 rounded-lg grow mx-4"
           type="text"
           placeholder="Enter a prompt..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
         />
         <button
-          className="bg-red-100 p-4 rounded-lg cursor-pointer"
+          className="bg-green-400 hover:bg-green-600 p-4 rounded-lg cursor-pointer"
           onClick={handleSend}
         >
           Submit
