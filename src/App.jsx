@@ -1,6 +1,5 @@
-import ChatInput from "./components/ChatInput"
+import ChatInput from "./components/Chat"
 import Title from "./components/Title"
-import ChatMessages from "./components/ChatMessages"
 
 function App()
 {
@@ -8,11 +7,7 @@ function App()
   return (
     <div className="">
       <Title />
-
-      <ChatMessages />
-
       <ChatInput />
-
     </div>
 
 

@@ -1,0 +1,75 @@
+import { useState } from "react";
+import '@chatscope/chat-ui-kit-styles/dist/default/styles.min.css';
+import useChatBot from "../hooks/useChatBot";
+import useChatScroll from "../hooks/useChatScroll";
+import Markdown from "react-markdown";
+
+const Chat = () =>
+{
+  const [input, setInput] = useState("");
+  const { messages, sendMessage, clearMessages, typing } = useChatBot();
+  const { chatScrollRef } = useChatScroll(messages);
+
+  const handleSend = () =>
+  {
+    if (input.trim())
+    {
+      sendMessage(input);
+      setInput("");
+    }
+  };
+
+  return (
+    <div>
+
+      <div ref={chatScrollRef} className="bg-slate-600 flex-1 overflow-y-auto p-4 space-y-2">
+        {messages.map((msg, index) => (
+          <div
+            key={index} 
+            className={`p-3 rounded-lg max-w-xs ${
+              msg.sender === "user"
+              ? "bg-blue-500 text-white ml-auto"
+              : "bg-gray-300 text-gray-800"
+              }`}
+          >
+            <Markdown>
+              {msg.text}
+            </Markdown>
+          </div>
+        ))}
+
+        {typing ? (
+        <div className="text-sm text-gray-300 p-2">
+          AI is typing...
+          </div>
+      ) : null}
+      </div>
+      
+
+      <div className="bg-slate-400 flex items-center justify-between p-4 text-4">
+        {/* USER INPUT + BUTTONS */}
+        <button
+          className="bg-red-100 p-4 rounded-lg cursor-pointer"
+        onClick={clearMessages}
+        >
+          Clear
+        </button>
+        <input
+          className="bg-slate-700 p-4 text-white rounded-lg grow mx-4"
+          type="text"
+          placeholder="Enter a prompt..."
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+        />
+        <button
+          className="bg-red-100 p-4 rounded-lg cursor-pointer"
+          onClick={handleSend}
+        >
+          Submit
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export default Chat;
