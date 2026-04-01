@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@chatscope/chat-ui-kit-react": "^2.1.1",
     "@tailwindcss/vite": "^4.2.2",
     "axios": "^1.14.0",
     "openai": "^6.33.0",
