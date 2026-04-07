@@ -6,8 +6,9 @@ import Markdown from "react-markdown";
 const Chat = () =>
 {
   const [input, setInput] = useState("");
-  const { messages, sendMessage, clearMessages, typing } = useChatBot();
+  const { messages, sendMessage, clearMessages, typing, error } = useChatBot();
   const { chatScrollRef } = useChatScroll(messages);
+
 
   const handleSend = () =>
   {
@@ -38,9 +39,15 @@ const Chat = () =>
         ))}
 
         {typing ? (
-        <div className="text-sm text-gray-800 p-2">
+        <div className="text-md text-gray-800 p-2">
           AI is typing...
           </div>
+      ) : null}
+
+      {error ? (
+        <div className="text-md text-red-500 font-semibold p-2">
+          Something went wrong! Please refresh the page and try again.
+        </div>
       ) : null}
       </div>
       

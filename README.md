@@ -12,7 +12,7 @@ A simple React + Vite application with an OpenAI-powered chat feature.
    ```bash
    cp .env.example .env
    ```
-3. Add your OpenAI key to `.env`:
+3. Add your OpenAI key to `.env` (replace the placeholder with your real key):
    ```env
    VITE_OPENAI_API_KEY=your_openai_api_key_here
    ```
@@ -34,7 +34,7 @@ npm run preview
 
 - The repository is safe to review.
 - The OpenAI key is not committed.
-- Copy `.env.example` to `.env` and set `VITE_OPENAI_API_KEY` locally.
+- Go to `.env` and set `VITE_OPENAI_API_KEY` locally.
 - If no API key is provided, the app UI will still load; only the chat API requests will fail.
 
 ## Security

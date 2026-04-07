@@ -8,6 +8,8 @@ const useChatBot = () =>
     const saved = localStorage.getItem("chatMessages");
     return saved ? JSON.parse(saved) : [];
   });
+  
+
   // set loading state when waiting for API response
   const [typing, setTyping] = useState(false);
 
@@ -16,6 +18,9 @@ const useChatBot = () =>
   {
     localStorage.setItem("chatMessages", JSON.stringify(messages));
   }, [messages]);
+
+  // for error handling
+  const [error, setError] = useState();
 
   const sendMessage = async (message) =>
   {
@@ -52,9 +57,9 @@ const useChatBot = () =>
         text: chatBotMessage,
         sender: "bot"
       }])
-    } catch (error)
+    } catch (e)
     {
-      console.error("Error fetching API response: ", error);
+      setError(e.message);
     } finally
     {
       setTyping(false);
@@ -67,7 +72,7 @@ const useChatBot = () =>
     localStorage.removeItem("chatMessages");
   }
 
-  return { messages, sendMessage, clearMessages, typing };
+  return { messages, sendMessage, clearMessages, typing, error };
 };
 
 export default useChatBot;
